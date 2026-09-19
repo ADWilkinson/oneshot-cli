@@ -278,7 +278,33 @@ Policy packs live at `.oneshot/policy.json`. The default pack protects secret-li
 oneshot policy init
 ```
 
-`oneshot mcp serve` exposes the public engine as MCP tools for agent clients. The server supports running a task, listing runs, reading run status, reading a run receipt, initializing policy, listing workflows, and summarizing eval outcomes.
+Sample `.oneshot/policy.json` written by `oneshot policy init`:
+
+```json
+{
+  "version": 1,
+  "protectedPaths": [".env", ".env.*", "**/*.pem", "**/*.key", "package-lock.json"],
+  "requiredChecks": [],
+  "requireApprovalFor": ["deploy", "publish", "migration", "production"],
+  "secretPatterns": [
+    "sk-[A-Za-z0-9_-]{20,}",
+    "xox[baprs]-[A-Za-z0-9-]{20,}",
+    "gh[pousr]_[A-Za-z0-9_]{20,}"
+  ]
+}
+```
+
+`oneshot mcp serve` exposes the public engine as MCP tools for agent clients:
+
+| Tool | What it does |
+|------|--------------|
+| `oneshot_run` | Run a oneshot task locally and return after the pipeline finishes |
+| `oneshot_runs_list` | List recent durable runs from the local ledger |
+| `oneshot_run_status` | Read a run snapshot by run id or events file path |
+| `oneshot_receipt` | Read a run's proof-of-work receipt |
+| `oneshot_policy_init` | Create a default `.oneshot/policy.json` |
+| `oneshot_workflows_list` | List built-in workflow presets |
+| `oneshot_eval_summary` | Summarize local run outcomes |
 
 ## Receipts
 
