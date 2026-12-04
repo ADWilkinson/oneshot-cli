@@ -257,10 +257,7 @@ Every run writes JSONL events to `/tmp/oneshot-<runId>.events.jsonl` and the dur
 oneshot acme/api "fix bug" --local --events-file /tmp/run.events.jsonl
 ```
 
-Events:
-
-- `started` (includes runtime metadata such as CLI version, host, pid, cwd, platform, and worktree root), `classified`, `step` (running/done/failed), `completed` (success/failed/dry-run)
-- `agent` for live agent activity: commands, tools, file changes, todos, web searches, warnings, draft PR creation, and turn/session markers
+The event stream includes run progress and live agent activity. See the [event types](src/events.ts) for lifecycle states, activity kinds and payload fields.
 
 ## Workflows, policy, and MCP
 
